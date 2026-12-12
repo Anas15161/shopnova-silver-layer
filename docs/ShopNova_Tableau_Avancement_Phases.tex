@@ -25,10 +25,6 @@
 \definecolor{secondary}{RGB}{41, 128, 185}
 \definecolor{successbg}{RGB}{232, 248, 236}
 \definecolor{successtext}{RGB}{20, 108, 48}
-\definecolor{warningbg}{RGB}{254, 249, 231}
-\definecolor{warningtext}{RGB}{146, 96, 12}
-\definecolor{futurebg}{RGB}{240, 243, 246}
-\definecolor{futuretext}{RGB}{87, 96, 106}
 \definecolor{headerbg}{RGB}{235, 241, 248}
 
 \pagestyle{fancy}
@@ -45,8 +41,8 @@
 % En-tête institutionnel
 \begin{center}
     {\small \textbf{ÉCOLE MAROCAINE D'INGÉNIERIE (EMG RABAT)} --- 3\textsuperscript{ème} Année Génie Informatique \quad|\quad Module : Technologies Data Modernes}\\[1pt]
-    {\Large \textbf{\color{primary}TABLEAU DE BORD \& ÉTAT D'AVANCEMENT GLOBAL DU PROJET}}\\[1pt]
-    {\normalsize \textbf{\color{secondary}Plateforme E-Commerce ShopNova --- Implémentation \& Persistance de la Couche Silver}}
+    {\Large \textbf{\color{primary}TABLEAU DE BORD FINAL \& LIVRAISON COMPLÈTE DU PROJET}}\\[1pt]
+    {\normalsize \textbf{\color{successtext}Plateforme E-Commerce ShopNova --- Couche Silver 100\,\% Terminée, Validée \& Livrée pour Gold}}
 \end{center}
 
 \vspace{-0.1cm}
@@ -54,27 +50,27 @@
 % Cartes KPI compactes
 \noindent
 \begin{minipage}[t]{0.235\textwidth}
-    \begin{tcolorbox}[colback=primary!5!white,colframe=primary,title=\textbf{Progression Globale},halign=center,top=1mm,bottom=1mm,left=1mm,right=1mm]
-        \textbf{\LARGE 64\,\%}\\[1pt]
-        \scriptsize 7 / 11 Phases Validées (Phases 0 à 6)
+    \begin{tcolorbox}[colback=successbg,colframe=successtext,title=\textbf{Progression Globale},halign=center,top=1mm,bottom=1mm,left=1mm,right=1mm]
+        \textbf{\LARGE \color{successtext}100\,\%}\\[1pt]
+        \scriptsize 11 / 11 Phases Terminées (Phases 0 à 10)
     \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.235\textwidth}
     \begin{tcolorbox}[colback=successtext!5!white,colframe=successtext,title=\textbf{Tests Automatisés},halign=center,top=1mm,bottom=1mm,left=1mm,right=1mm]
-        \textbf{\LARGE 30 / 30}\\[1pt]
-        \scriptsize 100\,\% Réussis + 5 Suites Docker E2E
+        \textbf{\LARGE 36 / 36}\\[1pt]
+        \scriptsize 33 unitaires + 3 intégration Docker (100\,\%)
     \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.235\textwidth}
-    \begin{tcolorbox}[colback=secondary!5!white,colframe=secondary,title=\textbf{Découplage Bronze},halign=center,top=1mm,bottom=1mm,left=1mm,right=1mm]
-        \textbf{\LARGE 100\,\%}\\[1pt]
-        \scriptsize Résilience Source Totale (CSV/JSON/Parquet/Iceberg)
+    \begin{tcolorbox}[colback=secondary!5!white,colframe=secondary,title=\textbf{Réconciliation ECO-06},halign=center,top=1mm,bottom=1mm,left=1mm,right=1mm]
+        \textbf{\LARGE 3\,338\,185,18\,\texteuro}\\[1pt]
+        \scriptsize 5\,670 cmd (\texttt{paid}+\texttt{shipped}) --- Match exact
     \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.235\textwidth}
-    \begin{tcolorbox}[colback=purple!5!white,colframe=purple!75!black,title=\textbf{Dépôt Git \& GitHub},halign=center,top=1mm,bottom=1mm,left=1mm,right=1mm]
-        \textbf{\LARGE Synchro}\\[1pt]
-        \scriptsize Branche \texttt{main} à jour (Conventional Commits)
+    \begin{tcolorbox}[colback=primary!5!white,colframe=primary,title=\textbf{Dépôt Git \& Livraison},halign=center,top=1mm,bottom=1mm,left=1mm,right=1mm]
+        \textbf{\LARGE Livré}\\[1pt]
+        \scriptsize Branche \texttt{main} à jour + ZIP Gold prêt
     \end{tcolorbox}
 \end{minipage}
 
@@ -82,106 +78,104 @@
 
 % Tableau principal des 11 phases
 \noindent
-\textbf{\small \color{primary}1. Tableau Récapitulatif des 11 Phases du Projet}
+\textbf{\small \color{primary}1. Tableau Récapitulatif des 11 Phases du Projet (Toutes Terminées)}
 
 \vspace{0.08cm}
 
-\fontsize{7.5pt}{9.2pt}\selectfont
+\fontsize{7.3pt}{9pt}\selectfont
 \noindent
-\begin{tabularx}{\textwidth}{c p{3.2cm} c p{8.6cm} p{5.6cm} c}
+\begin{tabularx}{\textwidth}{c p{3.2cm} c p{8.7cm} p{5.5cm} c}
 \toprule
 \rowcolor{headerbg}
 \textbf{Phase} & \textbf{Intitulé \& Rôle} & \textbf{Statut} & \textbf{Livrables \& Modules Développés} & \textbf{Tests \& Validation} & \textbf{Commit Git} \\
 \midrule
 \textbf{0} & \textbf{Project Foundation}\newline Cœur d'ingénierie & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & Arborescence Lakehouse, \texttt{pyproject.toml}, \texttt{requirements.txt}, \texttt{Makefile}, \texttt{.env.example}, \texttt{PHASE\_0\_EXECUTION.md} & \texttt{pytest tests/unit/test\_baseline.py}\newline(3/3 passés) & \texttt{a2eb86a}\newline\texttt{4fda48a} \\
 \midrule
-\textbf{1} & \textbf{Docker Infrastructure}\newline MinIO, REST, Spark & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{docker-compose.yml}, MinIO (4 buckets), Catalogue REST Iceberg (port 8181), Spark 3.5 (\texttt{tabulario/spark-iceberg}) & \texttt{make docker-test}\newline\texttt{pytest tests/integration/}\newline(3/3 passés) & \texttt{5e7c780}\newline\texttt{66e8d41} \\
+\textbf{1} & \textbf{Docker Infrastructure}\newline MinIO, REST, Spark & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{docker-compose.yml}, MinIO (4 buckets), Catalogue REST Iceberg (port 8181), Spark 3.5 (\texttt{tabulario/spark-iceberg}, UI 8085) & \texttt{make docker-test}\newline\texttt{pytest tests/integration/}\newline(3/3 passés) & \texttt{5e7c780}\newline\texttt{66e8d41} \\
 \midrule
 \textbf{2} & \textbf{Source Adapters}\newline Ingestion multi-formats & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{src/adapters/} : \texttt{CSVSourceAdapter}, \texttt{JSONSourceAdapter}, \texttt{ParquetSourceAdapter}, \texttt{IcebergSourceAdapter}, \texttt{SourceAdapterFactory} & \texttt{make test-adapters}\newline\texttt{pytest tests/unit/test\_adapters.py}\newline(7/7 passés) & \texttt{5175843} \\
 \midrule
-\textbf{3} & \textbf{Schema Management}\newline Contrats \& Castings & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{configs/schemas/*.yaml}, \texttt{src/schemas/manager.py}, mapping tolérant CDC (\texttt{after.*}), guide d'adaptabilité Bronze & \texttt{make test-schemas}\newline\texttt{pytest tests/unit/test\_schemas.py}\newline(5/5 passés) & \texttt{94a0a3d}\newline\texttt{ba665f6} \\
+\textbf{3} & \textbf{Schema Management}\newline Contrats \& Castings & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{configs/schemas/*.yaml} (4 tables), \texttt{src/schemas/manager.py}, mapping \texttt{payload.after/before} (\texttt{op='d'}), \texttt{BRONZE\_ADAPTABILITY\_GUIDE.md} & \texttt{make test-schemas}\newline\texttt{pytest tests/unit/test\_schemas.py}\newline(5/5 passés) & \texttt{94a0a3d}\newline\texttt{ec1feed} \\
 \midrule
-\textbf{4} & \textbf{Transformation Engine}\newline Métier \& Déduplication & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{src/transformers/} : déduplication stricte par LSN (\texttt{ROW\_NUMBER}), \texttt{OrdersTransformer}, \texttt{Customers}, \texttt{Products}, dérivation \texttt{created\_date} & \texttt{make test-transformers}\newline\texttt{pytest tests/unit/test\_transformers.py}\newline(5/5 passés) & \texttt{22c0653} \\
+\textbf{4} & \textbf{Transformation Engine}\newline Métier \& Déduplication & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{src/transformers/} : dédup \texttt{\_event\_id} + LSN/\texttt{kafka\_offset}, \texttt{Orders}, \texttt{OrderItems}, \texttt{Customers}, \texttt{Products}, \texttt{created\_date} & \texttt{make test-transformers}\newline\texttt{pytest tests/unit/test\_transformers.py}\newline(5/5 passés) & \texttt{22c0653}\newline\texttt{ec1feed} \\
 \midrule
-\textbf{5} & \textbf{Data Quality Framework}\newline 5 dimensions \& Rejet & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{configs/quality\_rules/*.yaml}, \texttt{DataQualityEngine}, \texttt{QuarantineManager} (MinIO/Iceberg), rapport \texttt{QualityReport} & \texttt{make test-quality}\newline\texttt{pytest tests/unit/test\_quality.py}\newline(3/3 passés) & \texttt{575b653} \\
+\textbf{5} & \textbf{Data Quality Framework}\newline 5 dimensions \& Rejet & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{configs/quality\_rules/*.yaml} (4 tables), \texttt{DataQualityEngine}, \texttt{QuarantineManager} (MinIO/Iceberg), rapport \texttt{QualityReport} & \texttt{make test-quality}\newline\texttt{pytest tests/unit/test\_quality.py}\newline(3/3 passés · 100\,\% pass rate) & \texttt{575b653} \\
 \midrule
-\textbf{6} & \textbf{Apache Iceberg Storage}\newline ACID MOR \& Time Travel & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{src/storage/} : \texttt{IcebergTableManager} (DDL, partitionnement), \texttt{IcebergWriter} (MERGE avec garde LSN), \texttt{IcebergTimeTravel}, compaction & \texttt{make test-storage}\newline\texttt{pytest tests/unit/test\_storage.py}\newline(4/4 passés) & \texttt{3bf8cd0} \\
+\textbf{6} & \textbf{Apache Iceberg Storage}\newline ACID MOR \& Time Travel & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{src/storage/} : \texttt{IcebergTableManager} (4 tables v2 MOR), \texttt{IcebergWriter} (soft delete + garde LSN), \texttt{IcebergTimeTravel}, compaction & \texttt{make test-storage}\newline\texttt{pytest tests/unit/test\_storage.py}\newline(5/5 passés) & \texttt{3bf8cd0}\newline\texttt{ec1feed} \\
 \midrule
-\textbf{7} & \textbf{Pipeline Orchestration}\newline Chaîne unifiée \& CLI & \cellcolor{warningbg}\color{warningtext}\textbf{À RÉALISER} & \texttt{src/orchestrator/pipeline.py} (Reader $\to$ Schema $\to$ Transform $\to$ Quality $\to$ Iceberg), CLI interactive \texttt{main.py}, métriques d'exécution & \texttt{make test-pipeline}\newline\texttt{pytest tests/unit/test\_orchestrator.py} & \textit{En attente} \\
+\textbf{7} & \textbf{Pipeline Orchestration}\newline Chaîne unifiée \& CLI & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{src/orchestrator/} (\texttt{pipeline.py}, \texttt{cli.py}, \texttt{models.py}) : Reader $\to$ Schema $\to$ Transform $\to$ Quality $\to$ Iceberg/Parquet, \texttt{PHASE\_7\_EXECUTION.md} & \texttt{make run-bronze-local}\newline\texttt{test\_orchestrator.py} (2/2)\newline33\,159 événements traités & \texttt{ec1feed} \\
 \midrule
-\textbf{8} & \textbf{FastAPI REST Service}\newline Exposition des données & \cellcolor{futurebg}\color{futuretext}\textbf{PLANIFIÉ} & \texttt{src/api/main.py} : Endpoints REST \texttt{/orders}, \texttt{/customers}, \texttt{/products}, \texttt{/quality/reports}, documentation OpenAPI/Swagger & \texttt{pytest tests/unit/test\_api.py}\newline Requêtes HTTP REST & \textit{À venir} \\
+\textbf{8} & \textbf{FastAPI REST Service}\newline Exposition sans Spark & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{src/api/} (\texttt{main.py}, \texttt{repository.py}, \texttt{config.py}) : \texttt{/orders}, \texttt{/order-items}, \texttt{/customers}, \texttt{/products}, \texttt{/reconciliation}, \texttt{/quality}, \texttt{/health}, Swagger & \texttt{make api} / \texttt{make api-iceberg}\newline\texttt{test\_api.py} (3/3 passés)\newline PyArrow / PyIceberg direct & \texttt{ec1feed} \\
 \midrule
-\textbf{9} & \textbf{Testing \& Integration}\newline Scénarios E2E continus & \cellcolor{futurebg}\color{futuretext}\textbf{PLANIFIÉ} & Ingestion continue CDC synthétique, tests de résilience aux pannes, réconciliation source-cible & \texttt{pytest tests/integration/test\_e2e.py} & \textit{À venir} \\
+\textbf{9} & \textbf{Testing \& Integration}\newline E2E réel sur Docker & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & Validation complète Docker + MinIO + Iceberg REST + Spark + FastAPI sur les 33\,159 événements Bronze réels, \texttt{PHASE\_9\_EXECUTION.md} & \texttt{make run-bronze-iceberg}\newline ECO-06 : 3\,338\,185,18\,\texteuro\newline Time Travel validé & \texttt{b349e44} \\
 \midrule
-\textbf{10} & \textbf{Documentation \& Delivery}\newline Architecture \& Soutenance & \cellcolor{futurebg}\color{futuretext}\textbf{PLANIFIÉ} & Contrats de données pour la couche Gold (dbt), schémas d'architecture C4, guide de déploiement et soutenance & Revue d'ensemble \& Démonstration live & \textit{À venir} \\
+\textbf{10} & \textbf{Documentation \& Delivery}\newline Passation Gold \& ZIP & \cellcolor{successbg}\color{successtext}\textbf{COMPLÉTÉ} & \texttt{GOLD\_HANDOFF.md}, archive \texttt{ShopNova\_Silver\_handoff\_to\_Gold.zip} (27\,Mo, sans secrets), tableaux Parquet propres (\texttt{data/silver\_output/}) & Dépôt GitHub synchronisé\newline PDF final généré \& vérifié & \texttt{0d31bfc} \\
 \bottomrule
 \end{tabularx}
 
 \newpage
 
-% Page 2 : Matrice de conformité et architecture
+% Page 2 : Matrice de conformité et résultats réels
 \noindent
-\textbf{\normalsize \color{primary}2. Matrice de Conformité aux Exigences du Cahier des Charges (ShopNova)}
+\textbf{\normalsize \color{primary}2. Matrice de Conformité Finale aux Exigences (Données Bronze Réelles : 33\,159 Événements)}
 
 \vspace{0.12cm}
 
-\fontsize{7.5pt}{9.2pt}\selectfont
+\fontsize{7.4pt}{9.1pt}\selectfont
 \noindent
 \begin{tabularx}{\textwidth}{p{6cm} p{9.2cm} c p{5.5cm}}
 \toprule
 \rowcolor{headerbg}
-\textbf{Exigence Métier du Cahier des Charges} & \textbf{Solution Technique Implémentée (Couche Silver)} & \textbf{Conformité} & \textbf{Vérification Technique} \\
+\textbf{Exigence Métier du Cahier des Charges} & \textbf{Solution Technique Implémentée (Couche Silver)} & \textbf{Conformité} & \textbf{Résultat Vérifié} \\
 \midrule
-\textbf{Découplage Total vis-à-vis du Bronze}\newline (Équipe Bronze n'ayant pas finalisé ses choix) & Fabrique dynamique d'adaptateurs (\texttt{SourceAdapterFactory}) et contrats déclaratifs YAML avec candidats multiples (\texttt{after.order\_id}, \texttt{order\_id}). & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Tests E2E CSV et JSON CDC validés sans changer une ligne Spark. \\
+\textbf{Alignement Contrat Bronze Réel}\newline (\texttt{bronze\_export.zip}, 608 fichiers JSONL) & Support complet de l'enveloppe Debezium \texttt{payload.after/before}, alias \texttt{unit\_price} $\to$ \texttt{price}, et ajout de la 4\textsuperscript{ème} table \texttt{order\_items}. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & 33\,159 événements lus, 0 erreur, 0 quarantaine, 100\,\% qualité. \\
 \midrule
-\textbf{Traitement CDC Debezium (\texttt{op: c, u, d})}\newline Prise en compte créations, updates, suppressions & Extraction automatique de la charge utile \texttt{after.*}, capture de \texttt{\_source\_lsn} et routage des suppressions (\texttt{is\_deleted = true}) vers DELETE. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Validation dans \texttt{test\_iceberg\_storage\_e2e.py} (lot CDC complet avec op: c, u, d). \\
+\textbf{Traitement CDC Debezium (\texttt{op: r, c, u, d})}\newline Snapshot, créations, updates, suppressions & Sélection dynamique \texttt{before} sur \texttt{op = 'd'}, \texttt{after} sinon. Soft delete (\texttt{is\_deleted = true}) empêchant toute résurrection au rejeu. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & \texttt{orders} : 8\,291 live / 1 deleted.\newline\texttt{order\_items} : 18\,279 live / 1 deleted. \\
 \midrule
-\textbf{Déduplication Stricte \& Anti-Régression LSN}\newline Protection contre les événements en désordre & Tri par fenêtre analytique \texttt{ROW\_NUMBER() OVER (PARTITION BY pk ORDER BY \_source\_lsn DESC)} et garde SQL \texttt{source.\_source\_lsn >= target.\_source\_lsn}. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Validation d'un événement périmé (LSN 190) rejeté face à un LSN 201. \\
+\textbf{Déduplication Stricte \& Anti-Régression LSN}\newline Protection contre doublons et désordre & \texttt{dropDuplicates(["\_event\_id"])} puis fenêtre \texttt{(\_source\_lsn DESC, \_kafka\_offset DESC)} + garde SQL \texttt{source.\_source\_lsn > target.\_source\_lsn}. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & \texttt{customers} : 5\,008 · \texttt{products} : 250.\newline 0 doublon PK sur les 4 tables. \\
 \midrule
-\textbf{5 Dimensions de Qualité de la Donnée}\newline Complétude, Unicité, Validité, Cohérence, Précision & Moteur \texttt{DataQualityEngine} évaluant des règles SQL déclaratives en une passe vectorisée, calcul du taux de conformité (\texttt{pass\_rate}). & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & 7 règles validées sur \texttt{orders}, calcul précis de 50\,\% sur anomalies injectées. \\
+\textbf{5 Dimensions de Qualité de la Donnée}\newline Complétude, Unicité, Validité, Cohérence, Précision & Moteur \texttt{DataQualityEngine} avec règles YAML sur les 4 tables et isolement automatique des rejets vers \texttt{lake.quarantine}. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Taux de passage global : \textbf{100,00\,\%} sur les 31\,830 lignes finales. \\
 \midrule
-\textbf{Isolation en Quarantaine (Quarantine Storage)}\newline Aucune donnée invalide ne pollue Silver & Dérivation des lignes en erreur de sévérité \texttt{ERROR} avec tag \texttt{\_rejection\_reason} et date vers le namespace Iceberg \texttt{lake.quarantine}. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Persistance Parquet/Iceberg vérifiée sur MinIO sous \texttt{lake.quarantine.orders}. \\
+\textbf{Stockage Apache Iceberg Format v2 (MOR)}\newline Catalogue REST \texttt{lake} sur MinIO S3 & 4 tables managées (\texttt{lake.silver.*}) partitionnées (\texttt{created\_date} / \texttt{category}), compression ZSTD, fuseau UTC. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Snapshots créés et vérifiés dans Iceberg REST Catalog. \\
 \midrule
-\textbf{Stockage Apache Iceberg Format v2 (MOR)}\newline Éviter le Copy-On-Write coûteux & Tables partitionnées par \texttt{created\_date} avec propriétés \texttt{write.merge.mode = 'merge-on-read'} et compression ZSTD. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & DDL et partitionnement vérifiés dans Spark Iceberg REST Catalog. \\
+\textbf{Time Travel (ECO-04)}\newline Audit historique des snapshots & Requêtes temporelles \texttt{VERSION AS OF} et \texttt{TIMESTAMP AS OF} via \texttt{IcebergTimeTravel} et PyIceberg. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Snapshot \texttt{orders} (\texttt{2792000945757586543}) vérifié : 8\,291 live. \\
 \midrule
-\textbf{Démonstration Time Travel (Page 7)}\newline Commande passant de \texttt{paid} à \texttt{refunded} & Requête temporelle \texttt{VERSION AS OF <snap\_1>} retrouvant l'état historique \texttt{paid} après que l'état courant est passé à \texttt{refunded}. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Test E2E validé : Snapshot 1 (\texttt{paid}) $\to$ Snapshot 2 (\texttt{refunded}). \\
+\textbf{Réconciliation ECO-06 (Bronze = Silver)}\newline Revenu \texttt{paid + shipped} en EUR & Contrôle croisé Spark SQL et API FastAPI vs \texttt{bronze\_check.json} : \texttt{cancelled=1524}, \texttt{paid=124}, \texttt{pending=148}, \texttt{refunded=949}, \texttt{shipped=5546}. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & \textbf{5\,670 commandes · 3\,338\,185,18\,\texteuro}\newline Match exact au centime près. \\
 \midrule
-\textbf{Compaction \& Maintenance}\newline Élimination des petits fichiers & Procédure Iceberg \texttt{CALL lake.system.rewrite\_data\_files(table => 'silver.orders')} intégrée dans \texttt{IcebergTableManager}. & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Compaction exécutée et validée avec succès via Spark SQL. \\
+\textbf{API REST FastAPI \& Passation Gold}\newline Lecture directe sans relancer Spark & FastAPI (PyArrow / PyIceberg) avec 8 endpoints + Swagger \texttt{/docs}, guide \texttt{GOLD\_HANDOFF.md} et archive ZIP propre (27\,Mo). & \cellcolor{successbg}\color{successtext}\textbf{100\,\% CONFORME} & Backend \texttt{parquet} et backend \texttt{iceberg} tous deux validés. \\
 \bottomrule
 \end{tabularx}
 
 \vspace{0.25cm}
 
-% Section 3 : Commandes et architecture
+% Section 3 : Résultats de livraison et commandes
 \noindent
-\textbf{\normalsize \color{primary}3. Infrastructure Docker Déployée \& Commandes Utiles}
+\textbf{\normalsize \color{primary}3. Infrastructure Docker, Chiffres Finaux \& Commandes de Livraison}
 
 \vspace{0.1cm}
 
 \noindent
 \begin{minipage}[t]{0.485\textwidth}
-    \begin{tcolorbox}[colback=headerbg,colframe=primary,title=\textbf{Services Docker Déployés (docker-compose.yml)},top=1mm,bottom=1mm,left=2mm,right=2mm]
+    \begin{tcolorbox}[colback=headerbg,colframe=primary,title=\textbf{Services Docker \& Livrables Silver},top=1mm,bottom=1mm,left=2mm,right=2mm]
         \scriptsize
         \begin{itemize}[leftmargin=*,itemsep=1pt]
-            \item \textbf{MinIO S3} (\texttt{shopnova-minio}) : Ports 9000 (API S3) \& 9001 (Console Web). Buckets : \texttt{bronze}, \texttt{silver}, \texttt{quarantine}, \texttt{warehouse}.
-            \item \textbf{Iceberg REST Catalog} (\texttt{shopnova-iceberg-rest}) : Port 8181. Catalogue découplé pointant sur l'implémentation \texttt{S3FileIO}.
-            \item \textbf{Apache Spark 3.5} (\texttt{shopnova-spark-iceberg}) : Ports 8888 (Jupyter), 8080 (Master UI), 4040 (Driver).
-            \item \textbf{Réseau Bridge Dédié} : \texttt{shopnova\_network}.
+            \item \textbf{MinIO S3} (\texttt{shopnova-minio}) : Ports 9000 / 9001 --- buckets \texttt{bronze}, \texttt{silver}, \texttt{quarantine}, \texttt{warehouse}.
+            \item \textbf{Iceberg REST Catalog} (\texttt{shopnova-iceberg-rest}) : Port 8181 (\texttt{S3FileIO}).
+            \item \textbf{Apache Spark 3.5} (\texttt{shopnova-spark-iceberg}) : Ports 8888 (Jupyter), 8085 (UI Master), 4040 (Driver).
+            \item \textbf{Livraison Gold} : \texttt{GOLD\_HANDOFF.md} + \texttt{ShopNova\_Silver\_handoff\_to\_Gold.zip} (27\,Mo) + \texttt{data/silver\_output/}.
         \end{itemize}
     \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\textwidth}
-    \begin{tcolorbox}[colback=headerbg,colframe=secondary,title=\textbf{Commandes Makefile pour Validation \& Reprise},top=1mm,bottom=1mm,left=2mm,right=2mm]
+    \begin{tcolorbox}[colback=headerbg,colframe=secondary,title=\textbf{Commandes Makefile (Exécution, API \& Tests)},top=1mm,bottom=1mm,left=2mm,right=2mm]
         \scriptsize
         \begin{itemize}[leftmargin=*,itemsep=1pt]
-            \item \texttt{make docker-up} : Démarrer l'infrastructure complète.
-            \item \texttt{make docker-down} : Arrêter et nettoyer les conteneurs.
-            \item \texttt{make test} : Exécuter les 30 tests unitaires et intégration hôte.
-            \item \texttt{make test-adapters} : Valider les adaptateurs sources (Phase 2).
-            \item \texttt{make test-schemas} : Valider le gestionnaire de schémas (Phase 3).
-            \item \texttt{make test-transformers} : Valider les transformations (Phase 4).
-            \item \texttt{make test-quality} : Valider le framework qualité (Phase 5).
-            \item \texttt{make test-storage} : Valider Iceberg, MERGE \& Time Travel (Phase 6).
+            \item \texttt{make docker-up} / \texttt{make docker-down} : Démarrer / arrêter Docker.
+            \item \texttt{make run-bronze-iceberg} : Pipeline complet Bronze $\to$ Iceberg (\texttt{lake.silver.*}).
+            \item \texttt{make run-bronze-local} : Pipeline complet Bronze $\to$ Parquet local.
+            \item \texttt{make api-iceberg} : FastAPI sur Iceberg (\texttt{http://127.0.0.1:8000/docs}).
+            \item \texttt{make api} : FastAPI sur Parquet local (\texttt{data/silver\_output/}).
+            \item \texttt{make test} : Exécuter la suite complète des 36 tests (unitaires + intégration).
         \end{itemize}
     \end{tcolorbox}
 \end{minipage}
