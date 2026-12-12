@@ -88,7 +88,7 @@ services:
       - ./docker/spark/conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
     ports:
       - "8888:8888"   # Jupyter Notebook & Lab
-      - "8080:8080"   # Interface Web Spark Master
+      - "8085:8080"   # Interface Web Spark Master (8085 côté hôte pour éviter conflit 8080)
       - "4040:4040"   # Spark Driver Web UI
 
 volumes:

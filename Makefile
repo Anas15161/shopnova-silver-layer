@@ -70,8 +70,14 @@ test-storage:
 run-bronze-local:
 	$(PYTHON) -m src.orchestrator.cli --bronze-root data/bronze_import/data --format json --storage-mode parquet --output-dir data/silver_output
 
+run-bronze-iceberg:
+	docker exec shopnova-spark-iceberg python3 -m src.orchestrator.cli --bronze-root /home/iceberg/data/bronze_import/data --format json --storage-mode iceberg
+
 api:
 	$(VENV)/bin/uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+
+api-iceberg:
+	SILVER_API_BACKEND=iceberg ICEBERG_REST_URI=http://127.0.0.1:8181 S3_ENDPOINT=http://127.0.0.1:9000 $(VENV)/bin/uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
 
 docker-logs:
 	$(DOCKER_COMPOSE) logs -f
