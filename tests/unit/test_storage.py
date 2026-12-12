@@ -16,7 +16,7 @@ def test_iceberg_table_manager_namespace():
     mock_spark.sql.assert_called_with("CREATE NAMESPACE IF NOT EXISTS lake.silver")
 
 
-def test_iceberg_writer_merge_sql_generation():
+def test_iceberg_writer_merge_sql_soft_delete_default():
     mock_spark = MagicMock()
     writer = IcebergWriter(spark=mock_spark, catalog="lake", namespace="silver")
 
@@ -30,11 +30,27 @@ def test_iceberg_writer_merge_sql_generation():
     assert "MERGE INTO lake.silver.orders AS target" in sql
     assert "USING _staging_orders_123 AS source" in sql
     assert "ON target.order_id = source.order_id" in sql
+    assert "source._source_lsn > target._source_lsn" in sql
+    assert "target.is_deleted = source.is_deleted" in sql
+    assert "WHEN NOT MATCHED THEN" in sql
+    assert "INSERT (order_id, status, total_amount, _source_lsn, is_deleted)" in sql
+
+
+def test_iceberg_writer_merge_sql_hard_delete():
+    mock_spark = MagicMock()
+    writer = IcebergWriter(spark=mock_spark, catalog="lake", namespace="silver")
+
+    sql = writer.build_merge_sql(
+        staging_view="_staging_orders_123",
+        table_name="orders",
+        columns=["order_id", "status", "total_amount", "_source_lsn", "is_deleted"],
+        primary_keys=["order_id"],
+        soft_delete=False,
+    )
+
     assert "WHEN MATCHED AND source.is_deleted = true THEN" in sql
     assert "DELETE" in sql
     assert "source._source_lsn >= target._source_lsn" in sql
-    assert "target.status = source.status" in sql
-    assert "INSERT (order_id, status, total_amount, _source_lsn, is_deleted)" in sql
 
 
 def test_iceberg_writer_composite_key():

@@ -1,48 +1,66 @@
 table_name: "products"
-version: "1.0.0"
+version: "2.0.0"
 primary_key: "product_id"
 partition_column: null
 allow_schema_evolution: false
 
 columns:
   - name: "product_id"
-    source_fields: ["after.product_id", "before.product_id", "product_id"]
+    source_fields: ["payload.after.product_id", "payload.before.product_id", "after.product_id", "before.product_id", "product_id"]
     type: "bigint"
     required: true
     description: "Identifiant unique du produit"
 
+  - name: "sku"
+    source_fields: ["payload.after.sku", "payload.before.sku", "after.sku", "sku"]
+    type: "string"
+    required: false
+    description: "Référence SKU unique du produit"
+
   - name: "name"
-    source_fields: ["after.name", "name"]
+    source_fields: ["payload.after.name", "payload.before.name", "after.name", "name"]
     type: "string"
     required: true
     description: "Nom commercial du produit"
 
   - name: "category"
-    source_fields: ["after.category", "category"]
+    source_fields: ["payload.after.category", "payload.before.category", "after.category", "category"]
     type: "string"
     required: true
     description: "Catégorie du produit"
 
   - name: "price"
-    source_fields: ["after.price", "price"]
+    source_fields: ["payload.after.unit_price", "payload.before.unit_price", "payload.after.price", "payload.before.price", "after.unit_price", "after.price", "unit_price", "price"]
     type: "decimal(10,2)"
     required: true
-    description: "Prix unitaire"
+    description: "Prix unitaire (source Bronze: unit_price)"
 
   - name: "stock_quantity"
-    source_fields: ["after.stock_quantity", "stock_quantity"]
+    source_fields: ["payload.after.stock_quantity", "payload.before.stock_quantity", "after.stock_quantity", "stock_quantity"]
     type: "integer"
     required: true
     description: "Quantité en stock"
 
+  - name: "is_active"
+    source_fields: ["payload.after.is_active", "payload.before.is_active", "after.is_active", "is_active"]
+    type: "boolean"
+    required: false
+    description: "Indicateur produit actif au catalogue"
+
   - name: "created_at"
-    source_fields: ["after.created_at", "created_at"]
+    source_fields: ["payload.after.created_at", "payload.before.created_at", "after.created_at", "created_at"]
     type: "timestamp"
     required: true
-    description: "Date de création de la référence"
+    description: "Date de création de la référence (UTC)"
+
+  - name: "updated_at"
+    source_fields: ["payload.after.updated_at", "payload.before.updated_at", "after.updated_at", "updated_at"]
+    type: "timestamp"
+    required: false
+    description: "Date de dernière modification du produit (UTC)"
 
 cdc_metadata:
   enabled: true
   op_field: "op"
-  lsn_field: "source.lsn"
-  ts_ms_field: "ts_ms"
+  lsn_field: "source_lsn"
+  ts_ms_field: "source_ts_ms"

@@ -11,6 +11,7 @@ class IcebergWriter:
 
     DEFAULT_PRIMARY_KEYS: Dict[str, List[str]] = {
         "orders": ["order_id"],
+        "order_items": ["order_item_id"],
         "customers": ["customer_id"],
         "products": ["product_id"],
     }
@@ -35,34 +36,47 @@ class IcebergWriter:
         table_name: str,
         columns: List[str],
         primary_keys: List[str],
+        soft_delete: bool = True,
     ) -> str:
-        """Constructs an idempotent ACID MERGE INTO SQL statement with CDC LSN ordering."""
+        """Constructs an idempotent ACID MERGE INTO SQL statement with CDC LSN ordering.
+
+        When soft_delete=True (recommended for Bronze replays), DELETE events mark
+        is_deleted=true while preserving _source_lsn so older replays cannot resurrect rows.
+        """
         target_table = f"{self.full_namespace}.{table_name}"
 
-        # Join condition on primary keys
         on_clause = " AND ".join([f"target.{pk} = source.{pk}" for pk in primary_keys])
-
-        # Exclude primary keys from the UPDATE assignment list
         update_cols = [col for col in columns if col not in primary_keys]
         update_clause = ", ".join([f"target.{col} = source.{col}" for col in update_cols])
-
-        # Insert columns
         cols_clause = ", ".join(columns)
         source_cols_clause = ", ".join([f"source.{col}" for col in columns])
 
-        sql = f"""
-        MERGE INTO {target_table} AS target
-        USING {staging_view} AS source
-        ON {on_clause}
-        WHEN MATCHED AND source.is_deleted = true THEN
-            DELETE
-        WHEN MATCHED AND (
-            source._source_lsn >= target._source_lsn OR target._source_lsn IS NULL
-        ) THEN
-            UPDATE SET {update_clause}
-        WHEN NOT MATCHED AND (source.is_deleted = false OR source.is_deleted IS NULL) THEN
-            INSERT ({cols_clause}) VALUES ({source_cols_clause})
-        """
+        if soft_delete:
+            sql = f"""
+            MERGE INTO {target_table} AS target
+            USING {staging_view} AS source
+            ON {on_clause}
+            WHEN MATCHED AND (
+                source._source_lsn > target._source_lsn OR target._source_lsn IS NULL
+            ) THEN
+                UPDATE SET {update_clause}
+            WHEN NOT MATCHED THEN
+                INSERT ({cols_clause}) VALUES ({source_cols_clause})
+            """
+        else:
+            sql = f"""
+            MERGE INTO {target_table} AS target
+            USING {staging_view} AS source
+            ON {on_clause}
+            WHEN MATCHED AND source.is_deleted = true THEN
+                DELETE
+            WHEN MATCHED AND (
+                source._source_lsn >= target._source_lsn OR target._source_lsn IS NULL
+            ) THEN
+                UPDATE SET {update_clause}
+            WHEN NOT MATCHED AND (source.is_deleted = false OR source.is_deleted IS NULL) THEN
+                INSERT ({cols_clause}) VALUES ({source_cols_clause})
+            """
         return sql.strip()
 
     def merge(
@@ -70,17 +84,9 @@ class IcebergWriter:
         df: DataFrame,
         table_name: str,
         primary_keys: Optional[List[str]] = None,
+        soft_delete: bool = True,
     ) -> int:
-        """Executes an ACID MERGE INTO operation respecting CDC LSN sequencing.
-
-        Args:
-            df: Cleaned and validated PySpark DataFrame.
-            table_name: Silver table name (e.g. orders).
-            primary_keys: List of primary key columns. Resolves from defaults if omitted.
-
-        Returns:
-            The number of input records processed in the merge batch.
-        """
+        """Executes an ACID MERGE INTO operation respecting CDC LSN sequencing."""
         if primary_keys is None:
             primary_keys = self.DEFAULT_PRIMARY_KEYS.get(table_name, ["id"])
 
@@ -88,12 +94,10 @@ class IcebergWriter:
         if count == 0:
             return 0
 
-        # Unique staging view name
         staging_view = f"_staging_{table_name}_{uuid.uuid4().hex[:8]}"
         df.createOrReplaceTempView(staging_view)
 
         try:
-            # Query target table schema to ensure column alignment
             target_cols = self.spark.table(f"{self.full_namespace}.{table_name}").columns
             common_cols = [col for col in target_cols if col in df.columns]
 
@@ -102,6 +106,7 @@ class IcebergWriter:
                 table_name=table_name,
                 columns=common_cols,
                 primary_keys=primary_keys,
+                soft_delete=soft_delete,
             )
             self.spark.sql(merge_query)
         finally:

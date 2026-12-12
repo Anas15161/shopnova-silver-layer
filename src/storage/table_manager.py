@@ -27,11 +27,7 @@ class IcebergTableManager:
         self.spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {self.full_namespace}")
 
     def create_orders_table(self) -> None:
-        """Creates the silver.orders Iceberg table.
-
-        Partitioned by created_date for optimal temporal range scans.
-        Configured with Merge-On-Read (MOR) for high-throughput CDC updates and deletes.
-        """
+        """Creates the silver.orders Iceberg table (format-version 2, MOR)."""
         self.ensure_namespace()
         table_name = f"{self.full_namespace}.orders"
         ddl = f"""
@@ -40,6 +36,8 @@ class IcebergTableManager:
             customer_id BIGINT NOT NULL,
             status STRING,
             total_amount DECIMAL(12, 2),
+            currency STRING,
+            status_change_count INT,
             created_at TIMESTAMP,
             updated_at TIMESTAMP,
             created_date DATE,
@@ -48,6 +46,41 @@ class IcebergTableManager:
             is_deleted BOOLEAN,
             _last_op STRING,
             _source_lsn BIGINT,
+            _event_id STRING,
+            _source_ts TIMESTAMP,
+            _ingested_at TIMESTAMP
+        )
+        USING iceberg
+        PARTITIONED BY (created_date)
+        TBLPROPERTIES (
+            'format-version' = '2',
+            'write.merge.mode' = 'merge-on-read',
+            'write.update.mode' = 'merge-on-read',
+            'write.delete.mode' = 'merge-on-read',
+            'write.parquet.compression-codec' = 'zstd'
+        )
+        """
+        self.spark.sql(ddl)
+
+    def create_order_items_table(self) -> None:
+        """Creates the silver.order_items Iceberg table (format-version 2, MOR)."""
+        self.ensure_namespace()
+        table_name = f"{self.full_namespace}.order_items"
+        ddl = f"""
+        CREATE TABLE IF NOT EXISTS {table_name} (
+            order_item_id BIGINT NOT NULL,
+            order_id BIGINT NOT NULL,
+            product_id BIGINT NOT NULL,
+            quantity INT,
+            unit_price DECIMAL(10, 2),
+            line_total DECIMAL(12, 2),
+            created_at TIMESTAMP,
+            created_date DATE,
+            is_deleted BOOLEAN,
+            _last_op STRING,
+            _source_lsn BIGINT,
+            _event_id STRING,
+            _source_ts TIMESTAMP,
             _ingested_at TIMESTAMP
         )
         USING iceberg
@@ -63,10 +96,7 @@ class IcebergTableManager:
         self.spark.sql(ddl)
 
     def create_customers_table(self) -> None:
-        """Creates the silver.customers Iceberg table.
-
-        Dimension table with Merge-On-Read format-version 2.
-        """
+        """Creates the silver.customers Iceberg table (format-version 2, MOR)."""
         self.ensure_namespace()
         table_name = f"{self.full_namespace}.customers"
         ddl = f"""
@@ -76,11 +106,17 @@ class IcebergTableManager:
             first_name STRING,
             last_name STRING,
             full_name STRING,
+            phone STRING,
+            city STRING,
+            country_code STRING,
+            segment STRING,
             created_at TIMESTAMP,
             updated_at TIMESTAMP,
             is_deleted BOOLEAN,
             _last_op STRING,
             _source_lsn BIGINT,
+            _event_id STRING,
+            _source_ts TIMESTAMP,
             _ingested_at TIMESTAMP
         )
         USING iceberg
@@ -95,25 +131,26 @@ class IcebergTableManager:
         self.spark.sql(ddl)
 
     def create_products_table(self) -> None:
-        """Creates the silver.products Iceberg table.
-
-        Partitioned by category for catalog filtering.
-        """
+        """Creates the silver.products Iceberg table (format-version 2, MOR)."""
         self.ensure_namespace()
         table_name = f"{self.full_namespace}.products"
         ddl = f"""
         CREATE TABLE IF NOT EXISTS {table_name} (
             product_id BIGINT NOT NULL,
+            sku STRING,
             name STRING,
             category STRING,
             price DECIMAL(10, 2),
             stock_quantity INT,
+            is_active BOOLEAN,
             is_in_stock BOOLEAN,
             created_at TIMESTAMP,
             updated_at TIMESTAMP,
             is_deleted BOOLEAN,
             _last_op STRING,
             _source_lsn BIGINT,
+            _event_id STRING,
+            _source_ts TIMESTAMP,
             _ingested_at TIMESTAMP
         )
         USING iceberg
@@ -131,6 +168,7 @@ class IcebergTableManager:
     def create_all_silver_tables(self) -> None:
         """Creates all Silver layer Iceberg tables."""
         self.create_orders_table()
+        self.create_order_items_table()
         self.create_customers_table()
         self.create_products_table()
 

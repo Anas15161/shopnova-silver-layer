@@ -1,5 +1,5 @@
 table_name: "orders"
-version: "1.0.0"
+version: "2.0.0"
 primary_key: "order_id"
 partition_column: "created_at"
 partition_granularity: "days"
@@ -7,43 +7,55 @@ allow_schema_evolution: false
 
 columns:
   - name: "order_id"
-    source_fields: ["after.order_id", "before.order_id", "order_id"]
+    source_fields: ["payload.after.order_id", "payload.before.order_id", "after.order_id", "before.order_id", "order_id"]
     type: "bigint"
     required: true
     description: "Identifiant unique de la commande (grain de la table)"
 
   - name: "customer_id"
-    source_fields: ["after.customer_id", "before.customer_id", "customer_id"]
+    source_fields: ["payload.after.customer_id", "payload.before.customer_id", "after.customer_id", "before.customer_id", "customer_id"]
     type: "bigint"
     required: true
     description: "Identifiant du client associé"
 
   - name: "status"
-    source_fields: ["after.status", "status"]
+    source_fields: ["payload.after.status", "payload.before.status", "after.status", "status"]
     type: "string"
     required: true
     description: "Statut courant (pending, paid, shipped, cancelled, refunded)"
 
   - name: "total_amount"
-    source_fields: ["after.total_amount", "total_amount"]
+    source_fields: ["payload.after.total_amount", "payload.before.total_amount", "after.total_amount", "total_amount"]
     type: "decimal(12,2)"
     required: true
     description: "Montant total de la commande"
 
+  - name: "currency"
+    source_fields: ["payload.after.currency", "payload.before.currency", "after.currency", "currency"]
+    type: "string"
+    required: false
+    description: "Devise ISO de la commande (ex. EUR)"
+
+  - name: "status_change_count"
+    source_fields: ["payload.after.status_change_count", "payload.before.status_change_count", "after.status_change_count", "status_change_count"]
+    type: "integer"
+    required: false
+    description: "Nombre de transitions de statut enregistrées"
+
   - name: "created_at"
-    source_fields: ["after.created_at", "created_at"]
+    source_fields: ["payload.after.created_at", "payload.before.created_at", "after.created_at", "created_at"]
     type: "timestamp"
     required: true
-    description: "Date et heure de création de la commande"
+    description: "Date et heure de création de la commande (UTC)"
 
   - name: "updated_at"
-    source_fields: ["after.updated_at", "updated_at"]
+    source_fields: ["payload.after.updated_at", "payload.before.updated_at", "after.updated_at", "updated_at"]
     type: "timestamp"
     required: false
-    description: "Date et heure de dernière modification"
+    description: "Date et heure de dernière modification (UTC)"
 
 cdc_metadata:
   enabled: true
   op_field: "op"
-  lsn_field: "source.lsn"
-  ts_ms_field: "ts_ms"
+  lsn_field: "source_lsn"
+  ts_ms_field: "source_ts_ms"

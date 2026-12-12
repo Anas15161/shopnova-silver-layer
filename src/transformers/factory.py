@@ -3,6 +3,7 @@
 from typing import Dict, Type
 from src.transformers.base import BaseTransformer
 from src.transformers.customers_transformer import CustomersTransformer
+from src.transformers.order_items_transformer import OrderItemsTransformer
 from src.transformers.orders_transformer import OrdersTransformer
 from src.transformers.products_transformer import ProductsTransformer
 
@@ -14,6 +15,7 @@ class TransformerFactory:
         "orders": OrdersTransformer,
         "customers": CustomersTransformer,
         "products": ProductsTransformer,
+        "order_items": OrderItemsTransformer,
     }
 
     @classmethod

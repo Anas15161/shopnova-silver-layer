@@ -21,11 +21,19 @@ class BaseTransformer(ABC):
     ) -> DataFrame:
         """Applies the CDC Golden Rule: keeps only the latest event per primary key based on LSN.
 
-        If LSN is identical or missing, falls back on _ingested_at descending.
+        First eliminates at-least-once duplicates using _event_id (when present),
+        then orders by _source_lsn DESC, _kafka_offset DESC (if present), _ingested_at DESC.
         """
-        window_spec = Window.partitionBy(primary_key).orderBy(
-            F.col(lsn_col).desc(), F.col("_ingested_at").desc()
-        )
+        if "_event_id" in df.columns:
+            df = df.dropDuplicates(["_event_id"])
+
+        order_cols = [F.col(lsn_col).desc()]
+        if "_kafka_offset" in df.columns:
+            order_cols.append(F.col("_kafka_offset").desc())
+        if "_ingested_at" in df.columns:
+            order_cols.append(F.col("_ingested_at").desc())
+
+        window_spec = Window.partitionBy(primary_key).orderBy(*order_cols)
         return (
             df.withColumn("_row_num", F.row_number().over(window_spec))
             .filter(F.col("_row_num") == 1)

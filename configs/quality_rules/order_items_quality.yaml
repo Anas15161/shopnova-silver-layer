@@ -1,0 +1,42 @@
+table_name: "order_items"
+version: "1.0.0"
+
+rules:
+  # 1. Completeness
+  - name: "order_item_id_not_null"
+    dimension: "completeness"
+    condition: "order_item_id IS NOT NULL"
+    severity: "ERROR"
+    description: "La clé primaire order_item_id ne doit pas être nulle"
+
+  - name: "order_id_not_null"
+    dimension: "completeness"
+    condition: "order_id IS NOT NULL"
+    severity: "ERROR"
+    description: "Toute ligne de commande doit référencer une commande"
+
+  - name: "product_id_not_null"
+    dimension: "completeness"
+    condition: "product_id IS NOT NULL"
+    severity: "ERROR"
+    description: "Toute ligne de commande doit référencer un produit"
+
+  # 2. Validity
+  - name: "positive_quantity"
+    dimension: "validity"
+    condition: "is_deleted = true OR (quantity IS NOT NULL AND quantity > 0)"
+    severity: "ERROR"
+    description: "La quantité commandée doit être strictement positive"
+
+  - name: "positive_unit_price"
+    dimension: "validity"
+    condition: "is_deleted = true OR (unit_price IS NOT NULL AND unit_price > 0)"
+    severity: "ERROR"
+    description: "Le prix unitaire doit être strictement positif"
+
+  # 3. Consistency
+  - name: "line_total_matches_product"
+    dimension: "consistency"
+    condition: "is_deleted = true OR (line_total IS NOT NULL AND line_total = CAST(quantity * unit_price AS DECIMAL(12,2)))"
+    severity: "ERROR"
+    description: "line_total doit égaler quantity * unit_price"

@@ -67,6 +67,12 @@ test-quality:
 test-storage:
 	docker exec shopnova-spark-iceberg python3 /home/iceberg/scripts/test_iceberg_storage_e2e.py
 
+run-bronze-local:
+	$(PYTHON) -m src.orchestrator.cli --bronze-root data/bronze_import/data --format json --storage-mode parquet --output-dir data/silver_output
+
+api:
+	$(VENV)/bin/uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+
 docker-logs:
 	$(DOCKER_COMPOSE) logs -f
 

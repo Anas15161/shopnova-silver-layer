@@ -1,54 +1,72 @@
 table_name: "customers"
-version: "1.0.0"
+version: "2.0.0"
 primary_key: "customer_id"
 partition_column: null
 allow_schema_evolution: false
 
 columns:
   - name: "customer_id"
-    source_fields: ["after.customer_id", "before.customer_id", "customer_id"]
+    source_fields: ["payload.after.customer_id", "payload.before.customer_id", "after.customer_id", "before.customer_id", "customer_id"]
     type: "bigint"
     required: true
     description: "Identifiant unique du client"
 
   - name: "first_name"
-    source_fields: ["after.first_name", "first_name"]
+    source_fields: ["payload.after.first_name", "payload.before.first_name", "after.first_name", "first_name"]
     type: "string"
     required: true
     description: "Prénom du client"
 
   - name: "last_name"
-    source_fields: ["after.last_name", "last_name"]
+    source_fields: ["payload.after.last_name", "payload.before.last_name", "after.last_name", "last_name"]
     type: "string"
     required: true
     description: "Nom de famille du client"
 
   - name: "email"
-    source_fields: ["after.email", "email"]
+    source_fields: ["payload.after.email", "payload.before.email", "after.email", "email"]
     type: "string"
     required: true
     description: "Adresse email de contact"
 
   - name: "phone"
-    source_fields: ["after.phone", "phone"]
+    source_fields: ["payload.after.phone", "payload.before.phone", "after.phone", "phone"]
     type: "string"
     required: false
-    description: "Numéro de téléphone"
+    description: "Numéro de téléphone (optionnel)"
 
   - name: "city"
-    source_fields: ["after.city", "city"]
+    source_fields: ["payload.after.city", "payload.before.city", "after.city", "city"]
     type: "string"
     required: false
     description: "Ville de résidence"
 
+  - name: "country_code"
+    source_fields: ["payload.after.country_code", "payload.before.country_code", "after.country_code", "country_code"]
+    type: "string"
+    required: false
+    description: "Code pays ISO-2 (FR, GB, DE, ES, IT, NL, US)"
+
+  - name: "segment"
+    source_fields: ["payload.after.segment", "payload.before.segment", "after.segment", "segment"]
+    type: "string"
+    required: false
+    description: "Segment client (regular, premium, vip)"
+
   - name: "created_at"
-    source_fields: ["after.created_at", "created_at"]
+    source_fields: ["payload.after.created_at", "payload.before.created_at", "after.created_at", "created_at"]
     type: "timestamp"
     required: true
-    description: "Date d'inscription du client"
+    description: "Date d'inscription du client (UTC)"
+
+  - name: "updated_at"
+    source_fields: ["payload.after.updated_at", "payload.before.updated_at", "after.updated_at", "updated_at"]
+    type: "timestamp"
+    required: false
+    description: "Date de dernière mise à jour du client (UTC)"
 
 cdc_metadata:
   enabled: true
   op_field: "op"
-  lsn_field: "source.lsn"
-  ts_ms_field: "ts_ms"
+  lsn_field: "source_lsn"
+  ts_ms_field: "source_ts_ms"
