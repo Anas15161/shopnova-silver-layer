@@ -2,14 +2,14 @@
 
 <img src="image-removebg-preview.png" alt="ShopNova Logo" width="130"/>
 
-# 🛍️ ShopNova — Data Lakehouse Silver Layer
+# ShopNova — Data Lakehouse Silver Layer
 
 **Pipeline CDC modulaire, résilient et idempotent (PySpark · Apache Iceberg v2 · MinIO · FastAPI)**
 
 [![Progress](https://img.shields.io/badge/Progression-100%25%20(11%2F11%20Phases)-16a34a?style=for-the-badge)](PHASE_9_EXECUTION.md)
 [![Tests](https://img.shields.io/badge/Tests-36%2F36%20Passed-16a34a?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 [![Quality](https://img.shields.io/badge/Data%20Quality-100%25%20Pass%20Rate-0284c7?style=for-the-badge)](docs/PHASE_5_DATA_QUALITY.md)
-[![ECO-06](https://img.shields.io/badge/ECO--06-3%2C338%2C185.18%20EUR%20✓-7c3aed?style=for-the-badge)](GOLD_HANDOFF.md)
+[![ECO-06](https://img.shields.io/badge/ECO--06-3%2C338%2C185.18%20EUR-7c3aed?style=for-the-badge)](GOLD_HANDOFF.md)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![Apache Spark](https://img.shields.io/badge/Apache%20Spark-3.5-E25A1C?style=flat-square&logo=apachespark&logoColor=white)](docker-compose.yml)
@@ -22,17 +22,17 @@
 *Projet académique — **École Marocaine d'Ingénierie (EMG Rabat)** · 3ᵉ année Génie Informatique*  
 *Auteur : **Anas HADDOU** · Encadrant : **Prof. M. KHALD** · Année 2026–2027*
 
-[Architecture](#-architecture-du-lakehouse) • [Résultats Vérifiés](#-résultats-vérifiés--réconciliation-eco-06) • [Phases 0–10](#-feuille-de-route-des-11-phases) • [Démarrage Rapide](#-démarrage-rapide) • [API FastAPI](#-api-rest-fastapi) • [Passation Gold](GOLD_HANDOFF.md)
+[Architecture](#architecture-du-lakehouse) | [Resultats](#resultats-verifies-et-reconciliation-eco-06) | [Phases 0-10](#feuille-de-route-des-11-phases) | [Demarrage](#demarrage-rapide) | [API FastAPI](#api-rest-fastapi) | [Passation Gold](GOLD_HANDOFF.md)
 
 </div>
 
 ---
 
-## 🎯 Aperçu du Projet
+## Apercu du projet
 
 **ShopNova Silver Layer** implémente le cœur de traitement, de qualité et de persistance ACID du Data Lakehouse e-commerce ShopNova. Le système consomme des événements **CDC Debezium** bruts depuis la couche Bronze (`customers`, `products`, `orders`, `order_items`), les valide, les déduplique strictement par **LSN PostgreSQL**, applique les contrôles qualité sur **5 dimensions** (avec mise en quarantaine automatique), stocke les tables canoniques dans **Apache Iceberg Format v2 (Merge-On-Read)** sur **MinIO S3**, et les expose via une **API REST FastAPI** sans relancer Spark.
 
-### ✨ Points Clés
+### Points cles
 * **Découplage total Bronze ➔ Silver** : adaptateurs multi-formats (CSV, JSON CDC, Parquet, Iceberg) et contrats déclaratifs YAML ([BRONZE_ADAPTABILITY_GUIDE.md](BRONZE_ADAPTABILITY_GUIDE.md)).
 * **Exactitude CDC garantie** : gestion de `r` (snapshot), `c` (insert), `u` (update), `d` (**soft delete** anti-résurrection), déduplication `_event_id` + tri `(_source_lsn DESC, _kafka_offset DESC)`.
 * **Data Quality & Quarantaine** : 5 dimensions (Complétude, Unicité, Validité, Cohérence, Précision) + isolement des rejets dans `lake.quarantine`.
@@ -41,7 +41,7 @@
 
 ---
 
-## 🏗️ Architecture du Lakehouse
+## Architecture du Lakehouse
 
 <p align="center">
   <img src="Architecture_Data_Lakehouse_Silver.png" alt="Architecture Data Lakehouse Silver" width="100%"/>
@@ -79,7 +79,7 @@ flowchart LR
 
 ---
 
-## 📊 Résultats Vérifiés & Réconciliation ECO-06
+## Resultats verifies et reconciliation ECO-06
 
 Pipeline validé de bout en bout sur les **33 159 événements CDC réels** (`bronze_export.zip`, 608 fichiers JSONL, SHA-256 : `11488ed9197745ce1e813057b97962bfa1c55df12e8024b5aa17c4633fc9d8f6`) :
 
@@ -91,39 +91,39 @@ Pipeline validé de bout en bout sur les **33 159 événements CDC réels** (`br
 | **`order_items`** | 18 281 | 18 280 | **18 279** | 1 | 0 | **100 %** | `7615088395569276281` |
 | **TOTAL** | **33 159** | **31 830** | **31 828** | **2** | **0** | **100 %** | — |
 
-### 💰 Réconciliation ECO-06 (`orders` live)
+### Reconciliation ECO-06 (`orders` live)
 
 > **Formule** : `SUM(total_amount) WHERE NOT is_deleted AND status IN ('paid', 'shipped')`
 
 | Statut | Commandes | | Indicateur ECO-06 | Source Bronze | Silver Iceberg | FastAPI |
 | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| `shipped` | 5 546 | | **Commandes revenu** | `5 670` | **`5 670`** | **`5 670`** ✅ |
-| `paid` | 124 | | **Chiffre d'affaires** | `3 338 185.18 €` | **`3 338 185.18 €`** | **`3 338 185.18 €`** ✅ |
-| `pending` | 148 | | **Tests automatisés** | — | **36 / 36 passés** | **100 %** ✅ |
+| `shipped` | 5 546 | | **Commandes revenu** | `5 670` | **`5 670`** | **`5 670`** |
+| `paid` | 124 | | **Chiffre d'affaires** | `3 338 185.18 €` | **`3 338 185.18 €`** | **`3 338 185.18 €`** |
+| `pending` | 148 | | **Tests automatises** | — | **36 / 36 passes** | **100 %** |
 | `cancelled` | 1 524 | | | | | |
 | `refunded` | 949 | | | | | |
 
 ---
 
-## 🗺️ Feuille de Route des 11 Phases
+## Feuille de route des 11 phases
 
-| Phase | Intitulé | Statut | Livrables principaux | Journal |
+| Phase | Intitule | Statut | Livrables principaux | Journal |
 | :---: | :--- | :---: | :--- | :---: |
-| **0** | **Project Foundation** | ✅ Complété | Structure Lakehouse, `Makefile`, `pyproject.toml`, baseline tests | [PHASE_0](PHASE_0_EXECUTION.md) |
-| **1** | **Docker Infrastructure** | ✅ Complété | MinIO S3 (4 buckets), Iceberg REST (`8181`), Spark 3.5 (`8085:8080`) | [PHASE_1](PHASE_1_EXECUTION.md) |
-| **2** | **Source Adapters** | ✅ Complété | `CSV`, `JSON` (CDC), `Parquet`, `Iceberg` + `SourceAdapterFactory` | [PHASE_2](PHASE_2_EXECUTION.md) |
-| **3** | **Schema Management** | ✅ Complété | Contrats YAML (4 tables), mapping `payload.after/before`, cast strict | [PHASE_3](PHASE_3_EXECUTION.md) |
-| **4** | **Transformation Engine** | ✅ Complété | Déduplication `_event_id` + LSN/`kafka_offset`, 4 transformers | [PHASE_4](PHASE_4_EXECUTION.md) |
-| **5** | **Data Quality Framework** | ✅ Complété | Règles YAML (5 dimensions), `QualityReport`, `QuarantineManager` | [PHASE_5](PHASE_5_EXECUTION.md) |
-| **6** | **Apache Iceberg Storage** | ✅ Complété | Tables v2 MOR, `MERGE` avec soft delete + garde LSN, Time Travel | [PHASE_6](PHASE_6_EXECUTION.md) |
-| **7** | **Pipeline Orchestration** | ✅ Complété | `SilverPipelineOrchestrator`, CLI (`--storage-mode iceberg\|parquet`) | [PHASE_7](PHASE_7_EXECUTION.md) |
-| **8** | **FastAPI REST Service** | ✅ Complété | 8 endpoints REST paginés/filtrés + `/reconciliation` + Swagger | [PHASE_8](PHASE_8_EXECUTION.md) |
-| **9** | **Testing & Integration** | ✅ Complété | Validation Docker complète sur les 33 159 événements + ECO-06 | [PHASE_9](PHASE_9_EXECUTION.md) |
-| **10** | **Documentation & Delivery** | ✅ Complété | `GOLD_HANDOFF.md`, ZIP Gold propre, Tableau PDF final | [GOLD_HANDOFF](GOLD_HANDOFF.md) |
+| **0** | **Project Foundation** | Complete | Structure Lakehouse, `Makefile`, `pyproject.toml`, baseline tests | [PHASE_0](PHASE_0_EXECUTION.md) |
+| **1** | **Docker Infrastructure** | Complete | MinIO S3 (4 buckets), Iceberg REST (`8181`), Spark 3.5 (`8085:8080`) | [PHASE_1](PHASE_1_EXECUTION.md) |
+| **2** | **Source Adapters** | Complete | `CSV`, `JSON` (CDC), `Parquet`, `Iceberg` + `SourceAdapterFactory` | [PHASE_2](PHASE_2_EXECUTION.md) |
+| **3** | **Schema Management** | Complete | Contrats YAML (4 tables), mapping `payload.after/before`, cast strict | [PHASE_3](PHASE_3_EXECUTION.md) |
+| **4** | **Transformation Engine** | Complete | Deduplication `_event_id` + LSN/`kafka_offset`, 4 transformers | [PHASE_4](PHASE_4_EXECUTION.md) |
+| **5** | **Data Quality Framework** | Complete | Regles YAML (5 dimensions), `QualityReport`, `QuarantineManager` | [PHASE_5](PHASE_5_EXECUTION.md) |
+| **6** | **Apache Iceberg Storage** | Complete | Tables v2 MOR, `MERGE` avec soft delete + garde LSN, Time Travel | [PHASE_6](PHASE_6_EXECUTION.md) |
+| **7** | **Pipeline Orchestration** | Complete | `SilverPipelineOrchestrator`, CLI (`--storage-mode iceberg\|parquet`) | [PHASE_7](PHASE_7_EXECUTION.md) |
+| **8** | **FastAPI REST Service** | Complete | 8 endpoints REST pagines/filtres + `/reconciliation` + Swagger | [PHASE_8](PHASE_8_EXECUTION.md) |
+| **9** | **Testing & Integration** | Complete | Validation Docker complete sur les 33 159 evenements + ECO-06 | [PHASE_9](PHASE_9_EXECUTION.md) |
+| **10** | **Documentation & Delivery** | Complete | `GOLD_HANDOFF.md`, ZIP Gold propre, Tableau PDF final | [GOLD_HANDOFF](GOLD_HANDOFF.md) |
 
 ---
 
-## 🧱 Les 5 Piliers d'Adaptabilité Bronze ➔ Silver
+## Les 5 piliers d'adaptabilite Bronze -> Silver
 
 La couche Silver reste **100 % découplée** du format et du nommage Bronze (détails complets dans [BRONZE_ADAPTABILITY_GUIDE.md](BRONZE_ADAPTABILITY_GUIDE.md)) :
 
@@ -135,7 +135,7 @@ La couche Silver reste **100 % découplée** du format et du nommage Bronze (dé
 
 ---
 
-## 🚀 Démarrage Rapide
+## Demarrage rapide
 
 ### Prérequis
 * Ubuntu 22.04 / 24.04 LTS (ou Linux/WSL2)
@@ -171,7 +171,7 @@ Documentation interactive **Swagger UI** : **`http://127.0.0.1:8000/docs`**
 
 ---
 
-## 🌐 API REST FastAPI
+## API REST FastAPI
 
 | Méthode | Endpoint | Description | Paramètres principaux |
 | :---: | :--- | :--- | :--- |
@@ -184,11 +184,11 @@ Documentation interactive **Swagger UI** : **`http://127.0.0.1:8000/docs`**
 | `GET` | `/api/v1/silver/reconciliation` | **KPIs ECO-06 en direct** (`revenue_orders`, `revenue_total`, statuts) | — |
 | `GET` | `/api/v1/silver/quality` | Rapports d'audit qualité par table | — |
 
-> **💡 Intégration Grafana** : utilisez le plugin **`Infinity`** (`yesoreyeram-infinity-datasource`) pointant vers `http://host.docker.internal:8000/api/v1/silver/reconciliation` et `/quality` pour afficher immédiatement les KPIs ECO-06 et le monitoring qualité !
+> **Note (Grafana)** : utilisez le plugin **`Infinity`** (`yesoreyeram-infinity-datasource`) pointant vers `http://host.docker.internal:8000/api/v1/silver/reconciliation` et `/quality` pour afficher directement les KPIs ECO-06 et le suivi qualite.
 
 ---
 
-## ⏱️ Apache Iceberg : Time Travel & Maintenance
+## Apache Iceberg : Time Travel et maintenance
 
 ```sql
 -- Lecture d'un snapshot historique (ex. snapshot orders vérifié)
@@ -208,7 +208,7 @@ CALL lake.system.expire_snapshots(
 
 ---
 
-## 📁 Structure du Repository
+## Structure du repository
 
 ```text
 shopnova-silver-layer/
@@ -239,7 +239,7 @@ shopnova-silver-layer/
 
 ---
 
-## 🛠️ Stack Technologique
+## Stack technologique
 
 | Couche | Technologie |
 | :--- | :--- |
@@ -253,7 +253,7 @@ shopnova-silver-layer/
 
 ---
 
-## 🤝 Équipe & Documentation
+## Equipe et documentation
 
 * **Auteur (Couche Silver)** : Anas HADDOU — 3ᵉ année Génie Informatique, EMG Rabat
 * **Encadrant** : Prof. M. KHALD
